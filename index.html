@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>个人门户 | 户外、数据与热爱生活</title>
+    <meta
+      name="description"
+      content="一个融合户外运动、大数据平台、数据中台、AI 数据挖掘、数字化转型与美食生活的个人门户网站。"
+    />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <style>
+      :root {
+        --ink: #18201f;
+        --muted: #5a6762;
+        --line: rgba(24, 32, 31, 0.14);
+        --paper: #f8f6ef;
+        --panel: #ffffff;
+        --forest: #24473d;
+        --moss: #6d8b54;
+        --clay: #b8623a;
+        --sky: #d9e8ea;
+        --gold: #d4a643;
+        --shadow: 0 18px 50px rgba(24, 32, 31, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", "Microsoft YaHei", sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .site-header {
+        position: fixed;
+        z-index: 10;
+        top: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 18px clamp(18px, 4vw, 56px);
+        color: #fff;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.16);
+        backdrop-filter: blur(12px);
+      }
+
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .nav a {
+        padding: 8px 0;
+      }
+
+      .hero {
+        min-height: 92vh;
+        display: grid;
+        align-items: end;
+        padding: 124px clamp(18px, 5vw, 72px) 56px;
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(14, 24, 22, 0.82), rgba(14, 24, 22, 0.45) 48%, rgba(14, 24, 22, 0.16)),
+          linear-gradient(0deg, rgba(14, 24, 22, 0.72), rgba(14, 24, 22, 0) 46%),
+          url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=82")
+            center / cover;
+      }
+
+      .hero-inner {
+        width: min(1120px, 100%);
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 18px;
+        font-size: 14px;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 36px;
+        height: 2px;
+        background: var(--gold);
+      }
+
+      h1 {
+        max-width: 860px;
+        margin: 0;
+        font-size: clamp(44px, 7vw, 92px);
+        line-height: 0.98;
+        letter-spacing: 0;
+      }
+
+      .hero-copy {
+        max-width: 680px;
+        margin: 24px 0 0;
+        color: rgba(255, 255, 255, 0.82);
+        font-size: clamp(17px, 2vw, 22px);
+        line-height: 1.8;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 34px;
+      }
+
+      .button {
+        display: inline-flex;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 8px;
+        padding: 12px 18px;
+        font-weight: 800;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        backdrop-filter: blur(10px);
+      }
+
+      .button.primary {
+        border-color: var(--gold);
+        background: var(--gold);
+        color: #171b19;
+      }
+
+      main {
+        overflow: hidden;
+      }
+
+      .section {
+        padding: 86px clamp(18px, 5vw, 72px);
+      }
+
+      .section.alt {
+        background: #fff;
+      }
+
+      .section-head {
+        width: min(1120px, 100%);
+        margin: 0 auto 36px;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.55fr);
+        gap: 30px;
+        align-items: end;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: clamp(28px, 4vw, 48px);
+        line-height: 1.12;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.9;
+      }
+
+      .identity-grid {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .identity-card {
+        min-height: 280px;
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--panel);
+        box-shadow: 0 10px 28px rgba(24, 32, 31, 0.07);
+      }
+
+      .identity-card strong {
+        display: block;
+        margin: 0 0 18px;
+        color: var(--clay);
+        font-size: 13px;
+      }
+
+      .identity-card h3 {
+        margin: 0 0 14px;
+        font-size: 24px;
+        letter-spacing: 0;
+      }
+
+      .identity-card p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.85;
+      }
+
+      .expertise {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 0.86fr 1.14fr;
+        gap: 34px;
+        align-items: stretch;
+      }
+
+      .visual-panel {
+        min-height: 540px;
+        border-radius: 8px;
+        background:
+          linear-gradient(0deg, rgba(14, 24, 22, 0.62), rgba(14, 24, 22, 0.02) 58%),
+          url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=82")
+            center / cover;
+        box-shadow: var(--shadow);
+      }
+
+      .capability-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .capability {
+        display: grid;
+        grid-template-columns: 86px 1fr;
+        gap: 18px;
+        align-items: start;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .capability span {
+        color: var(--forest);
+        font-weight: 900;
+      }
+
+      .capability h3 {
+        margin: 0 0 8px;
+        font-size: 21px;
+      }
+
+      .capability p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .life-band {
+        background:
+          linear-gradient(90deg, rgba(248, 246, 239, 0.95), rgba(248, 246, 239, 0.76)),
+          url("https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=2200&q=82")
+            center / cover fixed;
+      }
+
+      .life-grid {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .life-item {
+        min-height: 188px;
+        padding: 22px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(24, 32, 31, 0.12);
+      }
+
+      .life-item b {
+        display: block;
+        margin-bottom: 40px;
+        font-size: 34px;
+        color: var(--clay);
+      }
+
+      .life-item p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .journal {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .post {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+      }
+
+      .post img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1.35;
+        object-fit: cover;
+      }
+
+      .post div {
+        padding: 20px;
+      }
+
+      .post h3 {
+        margin: 0 0 10px;
+        font-size: 21px;
+      }
+
+      .post p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .contact {
+        color: #fff;
+        background:
+          linear-gradient(90deg, rgba(36, 71, 61, 0.98), rgba(36, 71, 61, 0.84)),
+          url("https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=1800&q=82")
+            center / cover;
+      }
+
+      .contact-inner {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.45fr);
+        gap: 32px;
+        align-items: center;
+      }
+
+      .contact p {
+        color: rgba(255, 255, 255, 0.78);
+      }
+
+      .contact-box {
+        padding: 26px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .contact-box a {
+        display: block;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        color: #fff;
+        font-weight: 800;
+      }
+
+      .contact-box a:last-child {
+        border-bottom: 0;
+      }
+
+      footer {
+        padding: 26px clamp(18px, 5vw, 72px);
+        background: #17201d;
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 13px;
+      }
+
+      @media (max-width: 860px) {
+        .site-header {
+          position: absolute;
+        }
+
+        .nav {
+          display: none;
+        }
+
+        .hero {
+          min-height: 88vh;
+          padding-top: 100px;
+        }
+
+        .section {
+          padding: 62px 18px;
+        }
+
+        .section-head,
+        .expertise,
+        .contact-inner {
+          grid-template-columns: 1fr;
+        }
+
+        .identity-grid,
+        .journal {
+          grid-template-columns: 1fr;
+        }
+
+        .life-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .visual-panel {
+          min-height: 340px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .hero-actions {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .life-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .capability {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header" aria-label="站点导航">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark">M</span>
+        <span>Mountain Data Life</span>
+      </a>
+      <nav class="nav">
+        <a href="#identity">个人画像</a>
+        <a href="#expertise">专业能力</a>
+        <a href="#life">生活方式</a>
+        <a href="#contact">联系</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-inner">
+          <p class="eyebrow">户外运动爱好者 / 数据与 AI 实践者 / 美食生活探索者</p>
+          <h1>在山野里保持热爱，在数据里创造确定性。</h1>
+          <p class="hero-copy">
+            我关注大数据平台、数据中台、AI 数据挖掘与数字化转型，也相信真正好的技术应该服务业务、连接人和场景。工作之外，我用徒步、骑行、露营和一顿认真吃的饭，给生活补充新的坐标。
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#expertise">查看专业能力</a>
+            <a class="button" href="#life">了解生活方式</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="identity">
+        <div class="section-head">
+          <h2>一个同时面向远方、系统与烟火气的人。</h2>
+          <p class="lead">
+            这个门户把你的个人品牌拆成三个清晰入口：专业可信、生活鲜活、价值观稳定。访客能快速理解你做什么、擅长什么，以及你为什么值得被记住。
+          </p>
+        </div>
+        <div class="identity-grid">
+          <article class="identity-card">
+            <strong>01 / OUTDOOR</strong>
+            <h3>向外探索</h3>
+            <p>
+              热爱徒步、骑行、登山与露营，把户外运动视为长期主义的训练：体能、判断力、路线规划和对不确定性的适应。
+            </p>
+          </article>
+          <article class="identity-card">
+            <strong>02 / DATA & AI</strong>
+            <h3>向内建模</h3>
+            <p>
+              在大数据平台、数据中台、AI 数据挖掘和数字化转型方面积累经验，擅长把复杂业务沉淀为可复用的数据能力。
+            </p>
+          </article>
+          <article class="identity-card">
+            <strong>03 / FOOD & LIFE</strong>
+            <h3>向生活靠近</h3>
+            <p>
+              喜欢城市里的小馆、旅途中的地方味道，也珍惜下厨与朋友分享的时刻。美食是审美，也是理解一座城市的入口。
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section alt" id="expertise">
+        <div class="section-head">
+          <h2>从平台建设到智能应用，关注能落地的数据价值。</h2>
+          <p class="lead">
+            适合作为个人简历、顾问介绍、演讲嘉宾主页或行业交流名片使用。文案保留了专业密度，也避免把页面做成冷冰冰的履历表。
+          </p>
+        </div>
+        <div class="expertise">
+          <div class="visual-panel" aria-label="数据工作场景视觉图"></div>
+          <div class="capability-list">
+            <article class="capability">
+              <span>Platform</span>
+              <div>
+                <h3>大数据平台规划与治理</h3>
+                <p>
+                  关注数据采集、计算、存储、调度、质量、权限和成本的整体协同，让平台既能支撑规模，也能支撑业务变化。
+                </p>
+              </div>
+            </article>
+            <article class="capability">
+              <span>Middle</span>
+              <div>
+                <h3>数据中台与指标体系</h3>
+                <p>
+                  将分散数据资产沉淀为统一主题、统一口径和可复用服务，帮助业务从“找数据”转向“用数据做决策”。
+                </p>
+              </div>
+            </article>
+            <article class="capability">
+              <span>AI</span>
+              <div>
+                <h3>AI 数据挖掘与智能分析</h3>
+                <p>
+                  结合机器学习、知识发现、用户画像、预测分析和智能推荐，把数据能力进一步转化为洞察与自动化行动。
+                </p>
+              </div>
+            </article>
+            <article class="capability">
+              <span>Change</span>
+              <div>
+                <h3>数字化转型落地</h3>
+                <p>
+                  理解技术、组织和业务流程之间的关系，重视从顶层设计到试点验证，再到规模化推广的完整路径。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section life-band" id="life">
+        <div class="section-head">
+          <h2>专业之外，保持感受力。</h2>
+          <p class="lead">
+            户外和美食不是简历的装饰，它们共同构成一种生活态度：愿意出发，愿意体验，也愿意把复杂的问题拆成一步一步能走的路。
+          </p>
+        </div>
+        <div class="life-grid">
+          <article class="life-item">
+            <b>20K</b>
+            <p>周末徒步或城市骑行，用脚步刷新对环境和自己的理解。</p>
+          </article>
+          <article class="life-item">
+            <b>4AM</b>
+            <p>看日出、赶山路、做路线计划，享受出发前的安静专注。</p>
+          </article>
+          <article class="life-item">
+            <b>100+</b>
+            <p>收藏值得再去的小店和地方菜，把味觉当作旅行地图。</p>
+          </article>
+          <article class="life-item">
+            <b>1%</b>
+            <p>长期主义的日常版本：每天进步一点，平台、体能和审美都一样。</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="section-head">
+          <h2>可以持续更新的个人专栏。</h2>
+          <p class="lead">
+            后续可以把这里接入博客、公众号文章、项目案例或旅行记录，让门户从静态名片成长为长期资产。
+          </p>
+        </div>
+        <div class="journal">
+          <article class="post">
+            <img
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=82"
+              alt="山地徒步风景"
+            />
+            <div>
+              <h3>户外笔记</h3>
+              <p>路线复盘、装备选择、体能管理，以及在路上学到的判断力。</p>
+            </div>
+          </article>
+          <article class="post">
+            <img
+              src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=82"
+              alt="数据分析仪表盘"
+            />
+            <div>
+              <h3>数据实践</h3>
+              <p>大数据平台、数据治理、AI 挖掘和数字化转型的经验沉淀。</p>
+            </div>
+          </article>
+          <article class="post">
+            <img
+              src="https://images.unsplash.com/photo-1514986888952-8cd320577b68?auto=format&fit=crop&w=900&q=82"
+              alt="餐桌上的美食"
+            />
+            <div>
+              <h3>美食地图</h3>
+              <p>城市餐厅、地方味道、家常烹饪和旅途中的一餐一故事。</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="contact-inner">
+          <div>
+            <h2>欢迎交流数据、AI、转型实践，也欢迎交换一条好路线或一家好店。</h2>
+            <p class="lead">
+              这里可以放邮箱、微信、LinkedIn、公众号、项目案例集或演讲资料。你也可以把它作为个人域名首页，连接所有外部平台。
+            </p>
+          </div>
+          <div class="contact-box" aria-label="联系方式">
+            <a href="mailto:yourname@example.com">yourname@example.com</a>
+            <a href="#">LinkedIn / 个人主页</a>
+            <a href="#">公众号 / 知识专栏</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 Mountain Data Life. Built for outdoor spirit, data intelligence and everyday taste.</span>
+    </footer>
+  </body>
+</html>
